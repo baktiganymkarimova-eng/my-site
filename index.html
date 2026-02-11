@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алаш тағылымы: Кері байланыс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f7f6;
+            color: #1a202c;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+        }
+
+        .feedback-input:focus {
+            border-color: #2c7a7b;
+            box-shadow: 0 0 0 2px rgba(44, 122, 123, 0.2);
+            outline: none;
+        }
+
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+    <!-- Chosen Palette: Ескі мұрағаттық стильдегі сарғыш-ақ (Vintage paper) және қанық көк-жасыл (Teal) акценттері. -->
+    <!-- Application Structure Plan: 
+         1. "Өзіңді тексер": Алаш тарихы бойынша қысқаша блиц-тест.
+         2. "БББ" кестесі (Білдім, Білгім келеді, Үйрендім): Интерактивті мәтіндік блоктар.
+         3. "Менің әсерім": Эмоционалды кері байланыс (рейтинг арқылы).
+         4. "Ашық микрофон": Қайраткерлерге арналған ақырғы сөз.
+    -->
+    <!-- Visualization & Content Choices: 
+         - Прогресс-бар: Пайдаланушының кері байланысты толтыру деңгейі.
+         - Эмотикондар: Эмоционалды бағалау үшін.
+         - Жабық/Ашық сұрақтар: Аналитикалық ойлауды дамыту үшін.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold heading-font text-teal-900 mb-4">Алаш тағылымы</h1>
+            <p class="text-lg text-teal-700 italic">«Алаш айтқан асыл сөз — ұрпаққа ұран»</p>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mt-8 max-w-md mx-auto">
+                <div id="progress-bar" class="bg-teal-600 h-2.5 rounded-full transition-all" style="width: 10%"></div>
+            </div>
+            <p id="progress-text" class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Кері байланыс басталды</p>
+        </header>
+
+        <main class="space-y-8">
+            <!-- Section 1: Quick Quiz (Check Knowledge) -->
+            <section class="card-gradient p-6 rounded-2xl shadow-lg border border-teal-100">
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl mr-3">🧐</span>
+                    <h2 class="text-xl font-bold text-teal-800">1. Түсіну деңгейі: Блиц-сұрақ</h2>
+                </div>
+                <div id="quiz-container">
+                    <p class="mb-4 text-gray-700">«Алаш» партиясының бағдарламасы қай жылы «Қазақ» газетінде жарияланды?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkQuiz(this, '1917')" class="p-3 border rounded-xl hover:bg-teal-50 transition-all text-left">A) 1917 жыл</button>
+                        <button onclick="checkQuiz(this, 'wrong')" class="p-3 border rounded-xl hover:bg-teal-50 transition-all text-left">B) 1920 жыл</button>
+                        <button onclick="checkQuiz(this, 'wrong')" class="p-3 border rounded-xl hover:bg-teal-50 transition-all text-left">C) 1913 жыл</button>
+                        <button onclick="checkQuiz(this, 'wrong')" class="p-3 border rounded-xl hover:bg-teal-50 transition-all text-left">D) 1905 жыл</button>
+                    </div>
+                    <p id="quiz-feedback" class="mt-4 hidden font-semibold"></p>
+                </div>
+            </section>
+
+            <!-- Section 2: KWL Table (Interactive) -->
+            <section class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="flex items-center mb-6">
+                    <span class="text-2xl mr-3">📝</span>
+                    <h2 class="text-xl font-bold text-gray-800">2. БББ кестесі</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="flex flex-col">
+                        <label class="text-sm font-bold text-teal-600 mb-2 uppercase">Білдім</label>
+                        <textarea oninput="updateProgress(30)" class="feedback-input w-full p-4 border rounded-xl bg-gray-50 h-32 text-sm" placeholder="Бүгінгі сабақтан не түйдіңіз?"></textarea>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-sm font-bold text-teal-600 mb-2 uppercase">Білгім келеді</label>
+                        <textarea oninput="updateProgress(50)" class="feedback-input w-full p-4 border rounded-xl bg-gray-50 h-32 text-sm" placeholder="Қай тақырып сізді қызықтырды?"></textarea>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-sm font-bold text-teal-600 mb-2 uppercase">Үйрендім</label>
+                        <textarea oninput="updateProgress(70)" class="feedback-input w-full p-4 border rounded-xl bg-gray-50 h-32 text-sm" placeholder="Қандай жаңа дерек есіңізде қалды?"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Emotional Rating -->
+            <section class="card-gradient p-6 rounded-2xl shadow-lg border border-teal-100 text-center">
+                <h2 class="text-xl font-bold text-teal-800 mb-6">3. Сабақтан алған әсеріңіз?</h2>
+                <div class="flex justify-center space-x-4 md:space-x-12">
+                    <button onclick="setEmotion('керемет', this)" class="emotion-btn flex flex-col items-center group">
+                        <span class="text-4xl mb-2 group-hover:scale-125 transition-all">🤩</span>
+                        <span class="text-xs font-bold uppercase text-gray-500">Керемет</span>
+                    </button>
+                    <button onclick="setEmotion('жақсы', this)" class="emotion-btn flex flex-col items-center group">
+                        <span class="text-4xl mb-2 group-hover:scale-125 transition-all">🙂</span>
+                        <span class="text-xs font-bold uppercase text-gray-500">Жақсы</span>
+                    </button>
+                    <button onclick="setEmotion('ойланудамын', this)" class="emotion-btn flex flex-col items-center group">
+                        <span class="text-4xl mb-2 group-hover:scale-125 transition-all">🤔</span>
+                        <span class="text-xs font-bold uppercase text-gray-500">Ойланудамын</span>
+                    </button>
+                    <button onclick="setEmotion('қиын', this)" class="emotion-btn flex flex-col items-center group">
+                        <span class="text-4xl mb-2 group-hover:scale-125 transition-all">😟</span>
+                        <span class="text-xs font-bold uppercase text-gray-500">Қиын болды</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 4: Final Message -->
+            <section class="bg-teal-900 text-white p-8 rounded-2xl shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-bold heading-font mb-4">4. Алаш арыстарына арнау</h2>
+                    <p class="text-teal-200 mb-6 text-sm">Егер Алаш қайраткерлерінің біріне алғыс айтсаңыз, не дер едіңіз? (Бір сөйлем)</p>
+                    <input type="text" id="final-message" oninput="updateProgress(100)" class="w-full bg-teal-800 border border-teal-700 rounded-lg p-4 focus:ring-2 focus:ring-teal-400 outline-none text-white placeholder-teal-500" placeholder="Мысалы: Әлихан ата, біз сіз армандаған еркіндікті сақтаймыз...">
+                    <button onclick="submitFeedback()" class="mt-6 w-full py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-xl transition-all shadow-lg transform hover:-translate-y-1">Кері байланысты жіберу</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Final Modal (Hidden by default) -->
+        <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
+            <div class="bg-white p-8 rounded-3xl max-w-md w-full text-center shadow-2xl">
+                <div class="text-6xl mb-4">🏆</div>
+                <h2 class="text-2xl font-bold heading-font text-teal-900 mb-2">Рақмет!</h2>
+                <p class="text-gray-600 mb-6">Сіздің кері байланысыңыз Алаш мұрасын зерттеуге қосылған кішігірім үлес болды. Тарихты білу — болашаққа бастар жол.</p>
+                <button onclick="closeModal()" class="w-full py-3 bg-teal-900 text-white rounded-xl font-bold">Жабу</button>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-400 text-xs">
+            <p>© 2024 Алаш тарихы бойынша интерактивті портал</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentProgress = 10;
+        let quizDone = false;
+        let emotionSet = false;
+
+        function updateProgress(value) {
+            if (value > currentProgress) {
+                currentProgress = value;
+                document.getElementById('progress-bar').style.width = currentProgress + '%';
+                
+                if (currentProgress < 50) {
+                    document.getElementById('progress-text').innerText = 'Толтырылуда...';
+                } else if (currentProgress < 90) {
+                    document.getElementById('progress-text').innerText = 'Аяқталуға жақын';
+                } else {
+                    document.getElementById('progress-text').innerText = 'Дайын!';
+                }
+            }
+        }
+
+        function checkQuiz(btn, status) {
+            if (quizDone) return;
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if (status === '1917') {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                feedback.innerText = 'Дұрыс! 1917 жылы қарашада жарияланды.';
+                feedback.className = 'mt-4 font-semibold text-green-600';
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                feedback.innerText = 'Қате. Дұрыс жауабы: 1917 жыл.';
+                feedback.className = 'mt-4 font-semibold text-red-600';
+            }
+            feedback.classList.remove('hidden');
+            quizDone = true;
+            updateProgress(20);
+        }
+
+        function setEmotion(type, btn) {
+            document.querySelectorAll('.emotion-btn').forEach(b => {
+                b.classList.remove('opacity-100');
+                b.classList.add('opacity-40');
+            });
+            btn.classList.remove('opacity-40');
+            btn.classList.add('opacity-100', 'scale-110');
+            
+            if (!emotionSet) {
+                updateProgress(85);
+                emotionSet = true;
+            }
+        }
+
+        function submitFeedback() {
+            const finalMsg = document.getElementById('final-message').value;
+            if (finalMsg.trim().length < 5) {
+                alert('Өтінемін, ақырғы арнауды толтырыңыз.');
+                return;
+            }
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
